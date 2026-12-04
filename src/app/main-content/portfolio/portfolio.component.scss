@@ -308,6 +308,40 @@ $preview-lift: 20px;
   }
 }
 
+.case-study-links {
+  @include mixins.dFlex(center, center);
+  flex-wrap: wrap;
+  gap: variables.$spacing-md;
+  margin-top: variables.$spacing-xxxl;
+  font-family: Karla, sans-serif;
+  color: #fff;
+}
+
+.case-study-links__label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.case-study-links__list {
+  @include mixins.dFlex(center, center);
+  flex-wrap: wrap;
+  gap: variables.$spacing-sm variables.$spacing-lg;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-study-links__link {
+  color: variables.$main-color;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+  }
+}
+
 .view-all-wrapper {
   @include mixins.dFlex(center, center);
   margin-top: variables.$spacing-xxxl;

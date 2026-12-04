@@ -91,6 +91,7 @@
     "onRequest": "on request",
     "sourceOnRequest": "Source code is private — available on request.",
     "caseStudy": "Case Study",
+    "caseStudiesLabel": "Case studies:",
     "viewAllProjects": "View all projects",
     "viewAllProjectsAriaLabel": "View all projects",
     "viewFeaturedProjects": "Back to featured projects",
