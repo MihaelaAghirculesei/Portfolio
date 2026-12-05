@@ -63,6 +63,11 @@ export class PortfolioComponent implements OnInit, OnDestroy {
     return [...featured, ...rest];
   }
 
+  // Plain links to every case study, so crawlers reach them without opening the modal.
+  get caseStudyProjects(): Projects[] {
+    return this.data.projects.filter((p) => !!p.caseStudyRoute);
+  }
+
   get selectedProject(): Projects | null { return this.overlay.selectedProject; }
   set selectedProject(v: Projects | null) { this.overlay.selectedProject = v; }
 

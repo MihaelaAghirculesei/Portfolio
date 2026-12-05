@@ -89,6 +89,22 @@ describe('PortfolioComponent', () => {
     });
   });
 
+  describe('Case study links', () => {
+    it('should render a crawlable link to every case study outside the modal', () => {
+      const links = Array.from(
+        fixture.nativeElement.querySelectorAll('.case-study-links a') as NodeListOf<HTMLAnchorElement>
+      ).map((a) => a.getAttribute('href'));
+      expect(links).toEqual([
+        '/case-study/dineos',
+        '/case-study/normeon',
+        '/case-study/alina-moments',
+        '/case-study/bfsg-scanner',
+        '/case-study/charge-hub',
+        '/case-study/birthday-reminder',
+      ]);
+    });
+  });
+
   describe('toggleShowAll', () => {
     it('should expand to all projects in place, without navigating', () => {
       const event = new MouseEvent('click');

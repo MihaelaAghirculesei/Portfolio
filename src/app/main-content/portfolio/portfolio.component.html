@@ -78,6 +78,19 @@
       }
     </div>
 
+    @if (caseStudyProjects.length) {
+    <nav class="case-study-links" aria-labelledby="case-study-links-label">
+      <p class="case-study-links__label" id="case-study-links-label">{{ "portfolio.caseStudiesLabel" | translate }}</p>
+      <ul class="case-study-links__list">
+        @for (project of caseStudyProjects; track project.id) {
+        <li>
+          <a [routerLink]="('/' + project.caseStudyRoute) | localePath" class="case-study-links__link">{{ project.name }}</a>
+        </li>
+        }
+      </ul>
+    </nav>
+    }
+
     @if (!isProjectsPage) {
     <div class="view-all-wrapper">
       <a
