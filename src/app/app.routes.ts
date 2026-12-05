@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { loadTranslationsGuard } from './shared/i18n/translation-loader';
 
 // Rendered in both languages: English at the root, German under /de.
 const LOCALIZED_PAGES: Routes = [
@@ -106,11 +107,13 @@ export const routes: Routes = [
   {
     path: 'de',
     data: { localeRoot: true },
+    canActivateChild: [loadTranslationsGuard],
     children: [...LOCALIZED_PAGES, NOT_FOUND_PAGE, NOT_FOUND],
   },
   {
     path: '',
     data: { localeRoot: true },
+    canActivateChild: [loadTranslationsGuard],
     children: [
       ...LOCALIZED_PAGES,
       {

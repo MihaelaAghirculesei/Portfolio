@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
 import { provideRouter, Router, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { Title } from '@angular/platform-browser';
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { TranslatedTitleStrategy } from './translated-title.strategy';
 import { TranslationService } from './translation.service';
 
@@ -97,8 +97,8 @@ describe('TranslatedTitleStrategy - integration with real Router navigation', ()
   });
 
   it('should reflect the currently active language when resolving the title', async () => {
+    await firstValueFrom(translationService.use('de'));
     vi.useFakeTimers();
-    translationService.use('de');
     vi.spyOn(titleService, 'setTitle').mockImplementation(() => undefined);
 
     router.navigateByUrl('/');

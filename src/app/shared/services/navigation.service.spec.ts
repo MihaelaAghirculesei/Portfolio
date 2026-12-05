@@ -1,6 +1,7 @@
 import type { Mock, MockedObject } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { TranslationService } from './translation.service';
 import { NavigationService } from './navigation.service';
 import { ScrollService } from './scroll.service';
@@ -124,8 +125,8 @@ describe('NavigationService', () => {
   });
 
   describe('in German', () => {
-    beforeEach(() => {
-      TestBed.inject(TranslationService).use('de');
+    beforeEach(async () => {
+      await firstValueFrom(TestBed.inject(TranslationService).use('de'));
       mockRouter.navigate.mockResolvedValue(true);
     });
 
