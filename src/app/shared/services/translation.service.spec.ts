@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import { TranslationService } from './translation.service';
 
 describe('TranslationService', () => {
@@ -20,9 +21,29 @@ describe('TranslationService', () => {
   });
 
   describe('use()', () => {
-    it('should switch to German', () => {
+    it('should switch to German once its translations are loaded', async () => {
+      await firstValueFrom(service.use('de'));
+      expect(service.currentLang).toBe('de');
+    });
+
+    it('should keep the current language until German has loaded', async () => {
+      const ready = firstValueFrom(service.use('de'));
+      expect(service.currentLang).toBe('en');
+      await ready;
+      expect(service.currentLang).toBe('de');
+    });
+
+    it('should switch at once to a language that is already loaded', async () => {
+      await service.load('de');
       service.use('de');
       expect(service.currentLang).toBe('de');
+    });
+
+    it('should let a later call win over a slower load', async () => {
+      const german = firstValueFrom(service.use('de'));
+      service.use('en');
+      await german;
+      expect(service.currentLang).toBe('en');
     });
 
     it('should fall back to English for unknown lang', () => {
@@ -30,21 +51,38 @@ describe('TranslationService', () => {
       expect(service.currentLang).toBe('en');
     });
 
-    it('should emit onLangChange when switching language', () => {
+    it('should emit onLangChange when switching language', async () => {
       const events: string[] = [];
       service.onLangChange.subscribe(e => events.push(e.lang));
 
-      service.use('de');
+      await firstValueFrom(service.use('de'));
       service.use('en');
 
       expect(events).toEqual(['de', 'en']);
     });
 
-    it('should return an Observable of the translations dict', async () => {
-      service.use('de').subscribe(result => {
-        expect(typeof result).toBe('object');
-        ;
-      });
+    it('should emit the translations dict', async () => {
+      const result = await firstValueFrom(service.use('de'));
+      expect(result).toEqual(expect.objectContaining({ landingPage: expect.any(Object) }));
+    });
+  });
+
+  describe('load()', () => {
+    it('should fetch a language only once', async () => {
+      const first = service.load('de');
+      const second = service.load('de');
+      expect(second).toBe(first);
+      expect(await first).toBe(await service.load('de'));
+    });
+
+    it('should resolve English without fetching', async () => {
+      expect(await service.load('en')).toEqual(expect.objectContaining({ landingPage: expect.any(Object) }));
+    });
+
+    it('should leave German keys unresolved until loaded', async () => {
+      expect(service.instant('landingPage.role', undefined, 'de')).toBe('landingPage.role');
+      await service.load('de');
+      expect(service.instant('landingPage.role', undefined, 'de')).not.toBe('landingPage.role');
     });
   });
 
@@ -54,8 +92,8 @@ describe('TranslationService', () => {
       expect(service.instant('landingPage.role')).toBe('Fullstack Developer');
     });
 
-    it('should translate a known key in German', () => {
-      service.use('de');
+    it('should translate a known key in German', async () => {
+      await firstValueFrom(service.use('de'));
       const result = service.instant('landingPage.role');
       expect(result).toBeTruthy();
       expect(result).not.toBe('landingPage.role');
@@ -90,10 +128,7 @@ describe('TranslationService', () => {
   describe('get()', () => {
     it('should return an Observable that emits the translated string', async () => {
       service.use('en');
-      service.get('landingPage.role').subscribe(value => {
-        expect(value).toBe('Fullstack Developer');
-        ;
-      });
+      expect(await firstValueFrom(service.get('landingPage.role'))).toBe('Fullstack Developer');
     });
   });
 

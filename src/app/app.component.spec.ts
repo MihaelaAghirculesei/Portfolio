@@ -194,7 +194,9 @@ describe('AppComponent', () => {
     expect(mockRouter.navigateByUrl).not.toHaveBeenCalled();
   });
 
-  it('should switch to German SEO and language on a German URL', () => {
+  it('should switch to German SEO and language on a German URL', async () => {
+    // The route guard loads German before a German page activates.
+    await TestBed.inject(TranslationService).load('de');
     const translateService = TestBed.inject(TranslationService);
     component.ngOnInit();
     mockSeoService.update.mockClear();
@@ -212,7 +214,9 @@ describe('AppComponent', () => {
     );
   });
 
-  it('should pair the privacy policy with /datenschutz', () => {
+  it('should pair the privacy policy with /datenschutz', async () => {
+    // The route guard loads German before a German page activates.
+    await TestBed.inject(TranslationService).load('de');
     component.ngOnInit();
     mockSeoService.update.mockClear();
 
@@ -241,7 +245,9 @@ describe('AppComponent', () => {
     );
   });
 
-  it('should point the German "not found" page at /de/404', () => {
+  it('should point the German "not found" page at /de/404', async () => {
+    // The route guard loads German before a German page activates.
+    await TestBed.inject(TranslationService).load('de');
     component.ngOnInit();
     mockSeoService.update.mockClear();
     routerEventsSubject.next(new NavigationEnd(1, '/de/unknown-route', '/de/unknown-route'));
