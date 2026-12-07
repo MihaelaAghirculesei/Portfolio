@@ -41,7 +41,7 @@ Browser ──► Cloudflare Pages ── prerendered HTML per route, _headers (
 - **Real 404s:** unknown URLs get the prerendered not-found page with an HTTP 404 status (no SPA catch-all), marked `noindex`.
 - **Content Security Policy without `unsafe-inline` scripts:** a postbuild step hashes every inline script the prerender emits and writes the hashes into `_headers`.
 - **Contact form:** the Worker accepts only the site's origins, rejects malformed or oversized input, uses a honeypot against bots and a KV-backed per-IP rate limit, and never leaks upstream errors to the browser.
-- **i18n:** English/German through a small translation service and pipe; no runtime i18n dependency. German pages are prerendered under `/de` with their own canonical and `hreflang` links, and unknown `/de` URLs get a German 404 page.
+- **i18n:** English/German through a small translation service and pipe; no runtime i18n dependency. German translations load on demand, so English pages never download them. German pages are prerendered under `/de` with their own canonical and `hreflang` links, and unknown `/de` URLs get a German 404 page.
 
 ---
 
@@ -51,7 +51,7 @@ Everything here runs on every push and pull request ([`ci.yml`](.github/workflow
 
 | Check | What it enforces |
 |---|---|
-| ESLint | Strict TypeScript rules (no `any`, explicit return types, no `console`), OnPush everywhere, Angular template accessibility rules |
+| ESLint | Strict TypeScript rules (no `any`, explicit return types, no `console`), OnPush everywhere, Angular template accessibility rules; every translation key used in the app must exist in both languages |
 | Unit tests | 850 tests with Vitest in headless Chromium; build fails below 96% statements/lines/functions and 92% branches |
 | Worker tests | 23 tests for CORS, input validation, rate limiting and the Resend call (`node:test`) |
 | Security audit | `npm audit` on production dependencies, plus CodeQL and dependency review on PRs |
@@ -95,7 +95,7 @@ npm start                         # http://localhost:4200
 | `npm test` | Unit tests (`test:watch`, `test:coverage` for variants) |
 | `npm run test:worker` | Contact-form Worker tests |
 | `npm run e2e` | Playwright end-to-end tests |
-| `npm run lint` / `lint:fix` | ESLint |
+| `npm run lint` / `lint:fix` | ESLint; `lint` also checks the translation keys |
 | `npm run ci:smoke` | Smoke test of the production build |
 | `npm run ci:a11y` | Accessibility scan of the production build |
 | `npm run ci:lighthouse` | Lighthouse CI against the production build |
