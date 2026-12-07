@@ -59,7 +59,12 @@
     "title": "Fullstack Entwicklerin",
     "checkWork": "Meine Projekte",
     "contactMe": "Kontaktieren Sie mich",
-    "description": "Ich bin eine Fullstack-Entwicklerin mit Sitz in Wolfsburg."
+    "description": "Ich bin eine Fullstack-Entwicklerin mit Sitz in Wolfsburg.",
+    "heroSection": "Einführung",
+    "mainNavigationButtons": "Hauptaktionen",
+    "navigationControls": "Scroll-Navigation",
+    "scrollToAboutMe": "Zu „Über mich“ scrollen",
+    "socialLinks": "Kontakt und soziale Netzwerke"
   },
   "aboutMe": {
     "title": "Über mich",
@@ -718,7 +723,8 @@
     "openToWork": "Offen für Arbeit & Lernen",
     "location": "Wohnhaft in Wolfsburg",
     "skills": "Angular · Python · TypeScript",
-    "passion": "Leidenschaftlich für sauberen Code"
+    "passion": "Leidenschaftlich für sauberen Code",
+    "scrollingText": "Profil-Highlights"
   },
   "seo": {
     "notFound": {
