@@ -59,7 +59,12 @@
     "title": "Fullstack Developer",
     "checkWork": "View my work",
     "contactMe": "Contact me",
-    "description": "I am a fullstack developer based in Wolfsburg."
+    "description": "I am a fullstack developer based in Wolfsburg.",
+    "heroSection": "Introduction",
+    "mainNavigationButtons": "Main actions",
+    "navigationControls": "Scroll navigation",
+    "scrollToAboutMe": "Scroll to About me",
+    "socialLinks": "Contact and social links"
   },
   "aboutMe": {
     "title": "About me",
@@ -718,7 +723,8 @@
     "openToWork": "Open to work & learn",
     "location": "Based in Wolfsburg",
     "skills": "Angular · Python · TypeScript",
-    "passion": "Passionate about clean code"
+    "passion": "Passionate about clean code",
+    "scrollingText": "Profile highlights"
   },
   "seo": {
     "notFound": {
