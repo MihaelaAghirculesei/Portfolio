@@ -74,7 +74,6 @@
     "bfsg-scanner": "^0.4.4",
     "eslint": "^10.16.0",
     "parse5": "^8.1.1",
-    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.0",
