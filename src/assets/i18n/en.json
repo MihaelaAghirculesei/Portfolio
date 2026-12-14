@@ -30,10 +30,6 @@
     "navigation": "Slide navigation",
     "slide": "Slide",
     "goToSlide": "Go to slide {{index}}",
-    "projectNames": {
-      "kochwelt": "Kochwelt",
-      "join": "Join"
-    },
     "feedbacks": {
       "marvin1": "I want to express my sincere appreciation for Mihaela´s dedication to our project. Even though there may have been some challenges at the beginning, it was clear how much effort you put in and how quickly you learned. Your commitment and support were key factors in helping us complete the project so efficiently. Without your contribution, things wouldn't have gone as smoothly. I look forward to collaborating with you again on future projects.",
       "christian": "Mihaela has consistently shown initiative by independently identifying tasks and thoroughly testing features. She demonstrated a strong eye for detail, often catching issues others overlooked. Always motivated and proactive, she contributed meaningfully within her scope and helped move tasks forward with reliability and commitment.",
@@ -54,12 +50,9 @@
     "tooltipText": "I have special interests in learning:"
   },
   "landingPage": {
-    "greeting": "Hello! I am",
-    "role": "Fullstack Developer",
     "title": "Fullstack Developer",
     "checkWork": "View my work",
     "contactMe": "Contact me",
-    "description": "I am a fullstack developer based in Wolfsburg.",
     "heroSection": "Introduction",
     "mainNavigationButtons": "Main actions",
     "navigationControls": "Scroll navigation",
@@ -67,7 +60,6 @@
     "socialLinks": "Contact and social links"
   },
   "aboutMe": {
-    "title": "About me",
     "subtitle": "Who I am",
     "mainTitle": "About me",
     "introText": "Hello! I am Mihaela, a fullstack developer who believes that technology should be beautiful, accessible and meaningful. I love building complete applications — from robust APIs to intuitive interfaces that people enjoy using.",
@@ -139,9 +131,6 @@
       },
       "closeButton": "Close"
     }
-  },
-  "privacyPolicy": {
-    "title": "Privacy Policy"
   },
   "legalNotice": {
     "title": "Legal Notice",
@@ -297,9 +286,7 @@
       "homeMobile": "Homepage on a smartphone, full-page scroll",
       "portfolio": "Portfolio page with the first works in the grid",
       "leistungen": "Services page with packages and pricing",
-      "testimonialShot": "Testimonial section on the homepage featuring Giuseppe's real review",
-      "lighthouse": "Lighthouse report (desktop): Performance 86, Accessibility 100, Best Practices 96, SEO 100",
-      "ci": "A green CI run in GitHub Actions"
+      "testimonialShot": "Testimonial section on the homepage featuring Giuseppe's real review"
     }
   },
   "caseStudyBfsgScanner": {

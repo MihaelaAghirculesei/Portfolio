@@ -80,23 +80,23 @@ describe('TranslationService', () => {
     });
 
     it('should leave German keys unresolved until loaded', async () => {
-      expect(service.instant('landingPage.role', undefined, 'de')).toBe('landingPage.role');
+      expect(service.instant('banner.role', undefined, 'de')).toBe('banner.role');
       await service.load('de');
-      expect(service.instant('landingPage.role', undefined, 'de')).not.toBe('landingPage.role');
+      expect(service.instant('banner.role', undefined, 'de')).not.toBe('banner.role');
     });
   });
 
   describe('instant()', () => {
     it('should translate a known key in English', () => {
       service.use('en');
-      expect(service.instant('landingPage.role')).toBe('Fullstack Developer');
+      expect(service.instant('banner.role')).toBe('Fullstack Developer');
     });
 
     it('should translate a known key in German', async () => {
       await firstValueFrom(service.use('de'));
-      const result = service.instant('landingPage.role');
+      const result = service.instant('banner.role');
       expect(result).toBeTruthy();
-      expect(result).not.toBe('landingPage.role');
+      expect(result).not.toBe('banner.role');
     });
 
     it('should return the key itself for unknown keys', () => {
@@ -128,7 +128,7 @@ describe('TranslationService', () => {
   describe('get()', () => {
     it('should return an Observable that emits the translated string', async () => {
       service.use('en');
-      expect(await firstValueFrom(service.get('landingPage.role'))).toBe('Fullstack Developer');
+      expect(await firstValueFrom(service.get('banner.role'))).toBe('Fullstack Developer');
     });
   });
 
