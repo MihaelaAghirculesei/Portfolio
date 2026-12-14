@@ -81,10 +81,6 @@ export class AboutMeComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   ];
 
-  trackByIcon(index: number, item: AboutSection): string {
-    return item.icon;
-  }
-
   ngOnInit(): void {
     if (this.platformService.isBrowser) {
       this.initScrollAnimations();
