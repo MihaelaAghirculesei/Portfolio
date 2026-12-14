@@ -20,7 +20,7 @@ describe('provideInitialTranslations', () => {
   it('starts in German on a German URL, with its translations ready', async () => {
     const translate = await setup('/de/skills');
     expect(translate.currentLang).toBe('de');
-    expect(translate.instant('landingPage.role')).not.toBe('landingPage.role');
+    expect(translate.instant('banner.role')).not.toBe('banner.role');
   });
 
   it('starts in English on an English URL', async () => {
@@ -38,7 +38,7 @@ describe('loadTranslationsGuard', () => {
   it('loads German before a German page activates', async () => {
     const translate = TestBed.inject(TranslationService);
     expect(await run('/datenschutz')).toBe(true);
-    expect(translate.instant('landingPage.role', undefined, 'de')).not.toBe('landingPage.role');
+    expect(translate.instant('banner.role', undefined, 'de')).not.toBe('banner.role');
   });
 
   it('lets English pages through', async () => {

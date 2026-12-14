@@ -30,10 +30,6 @@
     "navigation": "Foliennavigation",
     "slide": "Folie",
     "goToSlide": "Zur Folie {{index}} gehen",
-    "projectNames": {
-      "kochwelt": "Kochwelt",
-      "join": "Join"
-    },
     "feedbacks": {
       "marvin1": "Ich möchte meine aufrichtige Wertschätzung für Mihaelas Engagement in unserem Projekt ausdrücken. Obwohl es anfangs vielleicht einige Herausforderungen gab, war klar, wie viel Mühe sie investiert hat und wie schnell sie gelernt hat. Ihr Engagement und ihre Unterstützung waren Schlüsselfaktoren, die uns geholfen haben, das Projekt so effizient abzuschließen. Ohne ihren Beitrag wären die Dinge nicht so reibungslos verlaufen. Ich freue mich darauf, in zukünftigen Projekten wieder mit ihr zusammenzuarbeiten.",
       "christian": "Mihaela hat durchweg Initiative gezeigt, indem sie selbstständig Aufgaben identifiziert und Features gründlich getestet hat. Sie zeigte ein starkes Auge für Details und erkannte oft Probleme, die andere übersehen hatten. Immer motiviert und proaktiv, trug sie sinnvoll in ihrem Bereich bei und half dabei, Aufgaben zuverlässig und engagiert voranzutreiben.",
@@ -54,12 +50,9 @@
     "tooltipText": "Ich habe besonderes Interesse am Lernen:"
   },
   "landingPage": {
-    "greeting": "Hallo! Ich bin",
-    "role": "Fullstack Entwicklerin",
     "title": "Fullstack Entwicklerin",
     "checkWork": "Meine Projekte",
     "contactMe": "Kontaktieren Sie mich",
-    "description": "Ich bin eine Fullstack-Entwicklerin mit Sitz in Wolfsburg.",
     "heroSection": "Einführung",
     "mainNavigationButtons": "Hauptaktionen",
     "navigationControls": "Scroll-Navigation",
@@ -67,7 +60,6 @@
     "socialLinks": "Kontakt und soziale Netzwerke"
   },
   "aboutMe": {
-    "title": "Über mich",
     "subtitle": "Wer bin ich?",
     "mainTitle": "Über mich",
     "introText": "Hallo! Ich bin Mihaela, eine Fullstack-Entwicklerin, die davon überzeugt ist, dass Technologie schön, zugänglich und sinnvoll sein sollte. Ich liebe es, vollständige Anwendungen zu bauen — von robusten APIs bis hin zu intuitiven Benutzeroberflächen, die Menschen gerne nutzen.",
@@ -139,9 +131,6 @@
       },
       "closeButton": "Schließen"
     }
-  },
-  "privacyPolicy": {
-    "title": "Datenschutzerklärung"
   },
   "legalNotice": {
     "title": "Impressum",
@@ -297,9 +286,7 @@
       "homeMobile": "Startseite auf einem Smartphone, kompletter Seiten-Scroll",
       "portfolio": "Portfolio-Seite mit den ersten Arbeiten im Raster",
       "leistungen": "Leistungen-Seite mit Paketen und Preisen",
-      "testimonialShot": "Testimonial-Sektion auf der Startseite mit Giuseppes echter Bewertung",
-      "lighthouse": "Lighthouse-Report (Desktop): Performance 86, Accessibility 100, Best Practices 96, SEO 100",
-      "ci": "Grüner CI-Lauf in GitHub Actions"
+      "testimonialShot": "Testimonial-Sektion auf der Startseite mit Giuseppes echter Bewertung"
     }
   },
   "caseStudyBfsgScanner": {

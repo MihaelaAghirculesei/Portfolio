@@ -64,17 +64,10 @@ describe('AboutMeComponent', () => {
     });
   });
 
-  describe('TrackBy Function', () => {
-    it('should track by icon', () => {
-      const section = component.aboutSections[0];
-      const result = component.trackByIcon(0, section);
-      expect(result).toBe(section.icon);
-    });
-
-    it('should return unique keys for different sections', () => {
-      const keys = component.aboutSections.map((section, index) => component.trackByIcon(index, section));
-      const uniqueKeys = new Set(keys);
-      expect(uniqueKeys.size).toBe(component.aboutSections.length);
+  describe('Track key', () => {
+    it('should use a unique icon per section, as the template tracks by icon', () => {
+      const uniqueIcons = new Set(component.aboutSections.map(section => section.icon));
+      expect(uniqueIcons.size).toBe(component.aboutSections.length);
     });
   });
 
