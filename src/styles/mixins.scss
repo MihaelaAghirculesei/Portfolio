@@ -107,24 +107,6 @@
   overflow: hidden;
 }
 
-@mixin content-wrapper-responsive(
-  $max-width: 1440px,
-  $gap: $spacing-md,
-  $padding: $spacing-xl
-) {
-  @include dFlex(center, stretch);
-  max-width: $max-width;
-  gap: $gap;
-  flex-wrap: wrap;
-  padding: 0 $padding;
-
-  @media (max-width: $mobile-max) {
-    flex-direction: column;
-    align-items: center;
-    padding: 0 $spacing-lg;
-  }
-}
-
 @mixin white-text-base {
   color: white;
   font-weight: 400;
@@ -214,13 +196,6 @@
   display: flex;
   justify-content: $jc;
   align-items: $ai;
-}
-
-@mixin skillsGrid($max-width: 500px, $gap: 20px) {
-  max-width: $max-width;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(104px, 100%), 1fr));
-  gap: $gap;
 }
 
 @mixin textBox($padding: 40px, $border-radius: 40px) {
@@ -373,50 +348,6 @@
   @media (max-width: 480px) {
     top: calc(#{$top} - 35px);
     left: calc(#{$left} + 5px);
-  }
-}
-
-@mixin featureItem($gap: 20px) {
-  @include primary-font;
-  @include dFlex(flex-start, center);
-  font-size: 18px;
-  color: $white-dimmed;
-  font-weight: 400;
-  gap: $gap;
-  padding-left: 20px;
-  margin-bottom: 25px;
-  transition: transform $transition-base;
-
-  &:hover {
-    transform: translateX(5px);
-  }
-
-  .iconWrapper {
-    flex-shrink: 0;
-    padding: 8px;
-    border-radius: 12px;
-    transition: transform $transition-base;
-    @include dFlex(center, center);
-
-    &:hover {
-      transform: rotate(5deg);
-    }
-
-    img {
-      height: 32px;
-      width: 32px;
-      filter: brightness(1.2);
-    }
-  }
-
-  p {
-    margin: 0;
-    line-height: 1.6;
-
-    strong {
-      color: $main-color;
-      font-weight: 600;
-    }
   }
 }
 
