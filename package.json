@@ -65,18 +65,18 @@
     "@angular/compiler-cli": "^22.3.3",
     "@angular/ssr": "^22.2.5",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.0",
     "angular-eslint": "^22.8.0",
     "bfsg-scanner": "^0.4.4",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "parse5": "^8.1.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.0",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.173.1"
   }
 }
