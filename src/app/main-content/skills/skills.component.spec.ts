@@ -7,12 +7,14 @@ const EXPECTED_SKILL_NAMES = [
   'HTML', 'CSS', 'JavaScript', 'TypeScript', 'SASS', 'Tailwind CSS',
   'Angular', 'NgRx', 'RxJS', 'Material Design',
   'Next.js',
+  'Vue.js', 'Nuxt', 'Pinia',
   'GSAP', 'Framer Motion',
-  'Firebase', 'Rest-API',
+  'Firebase', 'Rest-API', 'Stripe',
   'PWA', 'SSR', 'Capacitor',
-  'Python', 'FastAPI', 'SQLAlchemy', 'Pydantic 2', 'SQLite', 'PostgreSQL', 'Pytest',
-  'Vite', 'Vitest', 'Playwright', 'Cypress', 'Workbox', 'Sentry', 'IndexedDB', 'Zod',
-  'Git', 'Figma', 'Scrum',
+  'Python', 'FastAPI', 'Flask', 'Node.js', 'SQLAlchemy', 'Pydantic 2', 'SQLite', 'PostgreSQL', 'Redis', 'Pytest',
+  'Gemini API', 'Streamlit',
+  'Vite', 'Vitest', 'Playwright', 'Cypress', 'Workbox', 'Sentry', 'IndexedDB', 'Zod', 'WCAG',
+  'Git', 'GitHub Actions', 'Docker', 'Figma', 'Scrum',
   'Growth Mindset',
 ];
 
