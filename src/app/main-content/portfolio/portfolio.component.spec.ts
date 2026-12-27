@@ -61,9 +61,10 @@ describe('PortfolioComponent', () => {
       expect(component.hoverPosition).toBeNull();
     });
 
-    it('should have 6 featured projects on the home page (the six secondary projects excluded)', () => {
+    it('should have 6 featured projects on the home page (the seven secondary projects excluded)', () => {
       expect(component.projects).toBeDefined();
       expect(component.projects.length).toBe(6);
+      expect(component.projects.some((p) => p.name === 'Birthday Reminder Pro')).toBe(false);
       expect(component.projects.some((p) => p.name === 'Intelligent Family Calendar')).toBe(false);
       expect(component.projects.some((p) => p.name === 'SecureNotes Lab')).toBe(false);
       expect(component.projects.some((p) => p.name === 'Todo Platform API')).toBe(false);
@@ -82,7 +83,7 @@ describe('PortfolioComponent', () => {
     });
 
     it('should allow a project without a public GitHub repo (private/available on request)', () => {
-      const project = component.projects[2];
+      const project = component.projects[3];
       expect(project.name).toBe('Alina Moments Photography');
       expect(project.githubUrl).toBeUndefined();
       expect(project.liveUrl).toBeDefined();
@@ -569,14 +570,66 @@ describe('PortfolioComponent', () => {
     });
   });
 
-  describe('Intelligent Family Calendar Project', () => {
-    const findProject = () => projectDataService.projects.find((p) => p.name === 'Intelligent Family Calendar')!;
+  describe('Support Agent Lab Project', () => {
+    const findProject = () => component.projects.find((p) => p.name === 'Support Agent Lab')!;
+
+    it('should be the third featured project, right after Normeon', () => {
+      expect(component.projects[2].name).toBe('Support Agent Lab');
+    });
+
+    it('should be a local-only personal project with a public repo and no live URL', () => {
+      const project = findProject();
+      expect(project.isPersonal).toBe(true);
+      expect(project.localOnly).toBe(true);
+      expect(project.githubUrl).toBe('https://github.com/MihaelaAghirculesei/support-agent-lab');
+      expect(project.liveUrl).toBeUndefined();
+    });
+
+    it('should explain why there is no live demo instead of the "in development" notice', () => {
+      component.openProjectOverlay(findProject(), 2);
+      fixture.detectChanges();
+
+      const notices: string[] = Array.from(
+        fixture.nativeElement.querySelectorAll('.not-live-notice') as NodeListOf<HTMLElement>
+      ).map((el) => el.textContent?.trim() ?? '');
+      expect(notices).toContain(translateService.instant('portfolio.localOnly'));
+      expect(notices).not.toContain(translateService.instant('portfolio.notLiveYet'));
+    });
+
+    it('should get translations for its descriptions', () => {
+      vi.spyOn(translateService, 'instant').mockReturnValue('Support Agent Lab text');
+
+      component.getProjectDescription(findProject());
+      component.getProjectShortDescription(findProject());
+
+      expect(translateService.instant).toHaveBeenCalledWith('projects.supportAgentLab.description');
+      expect(translateService.instant).toHaveBeenCalledWith('projects.supportAgentLab.shortDescription');
+    });
+  });
+
+  describe('Birthday Reminder Pro Project', () => {
+    const findProject = () => projectDataService.projects.find((p) => p.name === 'Birthday Reminder Pro')!;
 
     it('should be listed under all projects, first after the featured ones', () => {
       expect(findProject().featured).toBe(false);
+      expect(component.projects.some((p) => p.name === 'Birthday Reminder Pro')).toBe(false);
+      component.toggleShowAll(new MouseEvent('click'));
+      expect(component.projects[6].name).toBe('Birthday Reminder Pro');
+    });
+
+    it('should keep its case study link on the home page', () => {
+      expect(findProject().caseStudyRoute).toBe('case-study/birthday-reminder');
+    });
+  });
+
+  describe('Intelligent Family Calendar Project', () => {
+    const findProject = () => projectDataService.projects.find((p) => p.name === 'Intelligent Family Calendar')!;
+
+    it('should be listed under all projects, right after Birthday Reminder Pro', () => {
+      expect(findProject().featured).toBe(false);
       expect(component.projects.some((p) => p.name === 'Intelligent Family Calendar')).toBe(false);
       component.toggleShowAll(new MouseEvent('click'));
-      expect(component.projects[6].name).toBe('Intelligent Family Calendar');
+      expect(component.projects[7].name).toBe('Intelligent Family Calendar');
     });
 
     it('should be a personal project with a public repo and the GitHub Pages demo', () => {
@@ -652,7 +705,7 @@ describe('PortfolioComponent', () => {
     it('should be listed under all projects, right after Intelligent Family Calendar', () => {
       expect(findProject().featured).toBe(false);
       component.toggleShowAll(new MouseEvent('click'));
-      expect(component.projects[7].name).toBe('SecureNotes Lab');
+      expect(component.projects[8].name).toBe('SecureNotes Lab');
     });
 
     it('should be local-only, with a public repo and no live URL', () => {
@@ -680,7 +733,7 @@ describe('PortfolioComponent', () => {
 
     it('should explain why there is no live demo instead of the "in development" notice', () => {
       component.toggleShowAll(new MouseEvent('click'));
-      component.openProjectOverlay(findProject(), 7);
+      component.openProjectOverlay(findProject(), 8);
       fixture.detectChanges();
 
       const notices: string[] = Array.from(
@@ -769,7 +822,8 @@ describe('PortfolioComponent', () => {
         { id: 'noOffset', name: 'NoOffset', technologies: [], previewImg: '', githubUrl: '', liveUrl: '' }
       ];
 
-      // Family Calendar, SecureNotes Lab, Todo API, Join, Pokédex and El Pollo Loco are filtered out of the featured
+      // Birthday Reminder Pro, Family Calendar, SecureNotes Lab, Todo API, Join, Pokédex and El Pollo Loco are
+      // filtered out of the featured
       // (home) list, so the appended item lands right after the featured
       // projects, at the end of the list.
       const appendedIndex = component.projects.length - 1;
@@ -968,9 +1022,9 @@ describe('PortfolioComponent', () => {
       projFixture.detectChanges();
     });
 
-    it('should show all 12 projects including El Pollo Loco', () => {
+    it('should show all 13 projects including El Pollo Loco', () => {
       expect(projComponent['isProjectsPage']).toBe(true);
-      expect(projComponent.projects.length).toBe(12);
+      expect(projComponent.projects.length).toBe(13);
       expect(projComponent.projects.some((p) => p.name === 'El Pollo Loco')).toBe(true);
     });
 
