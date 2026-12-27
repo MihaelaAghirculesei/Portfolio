@@ -29,6 +29,7 @@ export class SkillsComponent {
     { url: 'assets/img/skills/rxjs.svg', name: 'RxJS' },
     { url: 'assets/img/skills/materialDesign.svg', name: 'Material Design' },
     // React ecosystem
+    { url: 'assets/img/skills/react.svg', name: 'React' },
     { url: 'assets/img/skills/nextjs.svg', name: 'Next.js' },
     // Vue ecosystem
     { url: 'assets/img/skills/vue.svg', name: 'Vue.js' },
@@ -79,7 +80,7 @@ export class SkillsComponent {
   ];
 
   readonly futureSkills: readonly SkillItem[] = [
-    { url: 'assets/img/skills/react.svg', name: 'React' },
+    { url: 'assets/img/skills/mcp.svg', name: 'MCP' },
   ];
 
   private readonly scrollService = inject(ScrollService);
