@@ -61,6 +61,13 @@ const LOCALIZED_PAGES: Routes = [
       ).then((m) => m.CaseStudyNormeonComponent),
   },
   {
+    path: 'case-study/support-agent-lab',
+    loadComponent: () =>
+      import(
+        './main-content/portfolio/case-study-support-agent-lab/case-study-support-agent-lab.component'
+      ).then((m) => m.CaseStudySupportAgentLabComponent),
+  },
+  {
     path: 'case-study/birthday-reminder',
     loadComponent: () =>
       import(

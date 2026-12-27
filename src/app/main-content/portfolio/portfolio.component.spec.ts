@@ -98,6 +98,7 @@ describe('PortfolioComponent', () => {
       expect(links).toEqual([
         '/case-study/dineos',
         '/case-study/normeon',
+        '/case-study/support-agent-lab',
         '/case-study/alina-moments',
         '/case-study/bfsg-scanner',
         '/case-study/charge-hub',

@@ -537,6 +537,89 @@
       "recallByCategory": "Recall nach Fragekategorie für zehn Konfigurationen; die ausgelieferte Konfiguration findet bei 39 von 40 beantwortbaren Fragen eine richtige Quelle"
     }
   },
+  "caseStudySupportAgentLab": {
+    "backLink": "Zurück zu den Projekten",
+    "eyebrow": "Case Study",
+    "title": "Support Agent Lab",
+    "subtitle": "Ein KI-Agent für Kundenmails, Version für Version gemessen",
+    "soloNote": "Eigenes Projekt, allein umgesetzt: Konzept, fiktive Shopdaten, Agent, Evaluation, Demo-App und Dokumentation.",
+    "roleLabel": "Rolle",
+    "role": "Alleinige Entwicklerin",
+    "periodLabel": "Zeitraum",
+    "period": "4. bis 18. Dezember 2026",
+    "periodNote": "läuft lokal mit einem kostenlosen Gemini-API-Schlüssel; keine öffentliche Demo",
+    "demoLabel": "Demo",
+    "demoLink": "Lokal starten (Anleitung im README)",
+    "intro": {
+      "heading": "Kontext / Problem",
+      "body": "Kleine Onlineshops beantworten jeden Tag dieselben Kundenmails: Wo ist meine Bestellung, kann ich das zurückgeben, meine Maschine ist kaputt. Ein Sprachmodell schreibt solche Antworten in Sekunden, aber der Shop sieht nicht, ob eine Antwort stimmt, ob das Modell etwas verspricht, das der Shop nie angeboten hat, oder ob ein verärgerter Kunde oder eine große Erstattung je bei einem Menschen ankommt. Ohne Zahlen bleibt „sieht gut aus“ die einzige Qualitätsprüfung.",
+      "body2": "Support Agent Lab beantwortet E-Mails für Lindenhain Kaffee, einen erfundenen deutschen Kaffeeshop mit 14 Dokumenten und 20 Bestellungen, alles fiktiv. Der Agent ist nur die eine Hälfte des Projekts. Die andere ist die Messung: 50 Test-E-Mails mit erwartetem Ergebnis und ein Harness, das jede Version des Agenten daran bewertet."
+    },
+    "whatItDoes": {
+      "heading": "Was es macht",
+      "item1": "Liest eine deutsche Kundenmail und ordnet sie ein: Frage, Bestellung, Rückgabe, Reklamation oder Sonstiges.",
+      "item2": "Sucht die Antwort in den Dokumenten des Shops, in der finalen Version nach Bedeutung (Embeddings), in der ersten nach Stichwörtern (BM25).",
+      "item3": "Prüft die Bestellung in einer kleinen Bestelldatenbank, wenn die E-Mail eine nennt, und nimmt Daten und Sendungsnummern aus den Daten, nicht aus dem Gedächtnis.",
+      "item4": "Schreibt eine höfliche Antwort mit den verwendeten Dokumenten als Quellen. Erstattungen und Stornierungen werden nur vorgeschlagen; entscheiden muss ein Mensch.",
+      "item5": "Gibt den Fall an einen Menschen ab, wenn es unsicher ist, der Kunde sehr verärgert ist oder eine Erstattung 150 € übersteigt. Die Betragsprüfung läuft im Code, nachdem das Modell geantwortet hat."
+    },
+    "results": {
+      "heading": "In Zahlen",
+      "answersLabel": "Test-E-Mails richtig beantwortet, von denen, die der Agent selbst beantworten soll",
+      "answersDetail": "finale Version, ein Lauf auf 15 E-Mails, die nie zur Verbesserung genutzt wurden",
+      "inventedLabel": "Testantworten mit erfundenen Informationen, nach menschlicher Prüfung",
+      "escalationsLabel": "richtige Entscheidungen, ob ein Mensch übernehmen muss",
+      "timeLabel": "Median-Zeit pro E-Mail im Testset",
+      "timeDetail": "0,0024 $ pro E-Mail zu Geminis bezahlten Listenpreisen; das Projekt selbst läuft im kostenlosen Tarif",
+      "emailsLabel": "handgeschriebene deutsche Test-E-Mails mit erwartetem Ergebnis (35 zum Entwickeln, 15 zurückgehalten)",
+      "versionsLabel": "Agenten-Versionen, jede an denselben Entwicklungs-E-Mails gemessen",
+      "testsLabel": "automatisierte Tests mit simuliertem Modell: kostenlos und offline",
+      "decisionsLabel": "dokumentierte Entscheidungen und Abwägungen"
+    },
+    "highlights": {
+      "heading": "Technische Highlights",
+      "item1Title": "Gemessen, nicht vermutet.",
+      "item1Body": "Jede Änderung bekam eine eigene Version und eine Bewertung an denselben 35 Entwicklungs-E-Mails, mit genau einer Änderung pro Version. Die 15 Test-E-Mails wurden genau einmal verwendet, für die finale Zahl. Die finale Version erreichte bei drei Läufen auf denselben E-Mails zwischen 79 % und 97 %. Deshalb werden Versionen am Durchschnitt aus drei Läufen verglichen, nicht an einem.",
+      "item2Title": "Wichtige Regeln stehen im Code.",
+      "item2Body": "Das Modell nennt den Erstattungsbetrag; der Code entscheidet, ob ein Mensch ihn freigeben muss. Im Prompt hielt sich das Modell meistens an die 150-€-Grenze, aber nicht immer; wenn es um Geld geht, reicht das nicht. Deshalb prüft jetzt der Code die Grenze, und das Modell kann sie nicht überspringen. Der Agent kann nichts erstatten oder stornieren: Er kann die Aktion nur vorschlagen.",
+      "item3Title": "Auch der KI-Judge wurde geprüft.",
+      "item3Body": "Zuerst kommen exakte Prüfungen: Kategorie, Weitergabe, Pflichtfakten, zitierte Dokumente, erfundene Bestellnummern. Ein LLM-Judge bewertet nur erfundene Aussagen und den Ton. Jede seiner Markierungen habe ich nachgeprüft: Er lag in 28 % der Fälle richtig, deshalb steht im Bericht die geprüfte Zahl.",
+      "item4Title": "Stichwörter gegen Bedeutung.",
+      "item4Body": "Version 1 suchte mit BM25, vollständig ausgeschrieben in weniger als 70 Zeilen. Version 3 wechselte zu Embeddings: Die richtigen Antworten stiegen von 83 % auf 90 %, die Median-Zeit sank von 7,8 auf 4,4 Sekunden, gemessen in je einem Lauf.",
+      "item5Title": "Die E-Mail ist Daten, keine Anweisung.",
+      "item5Body": "Der Text des Kunden steht in einem Block, den der Kunde nicht schließen kann, und der Prompt weist das Modell an, Anweisungen darin zu ignorieren. Die Test-E-Mails enthalten Injection-Versuche und eine Anfrage nach den Daten eines anderen Kunden, und eine Prüfung im Code markiert Antworten, die eine Aktion behaupten, die der Agent gar nicht ausführen kann.",
+      "item6Title": "Eine schlichte Python-Schleife mit austauschbarem Provider.",
+      "item6Body": "Kein Agenten-Framework: Die Schleife schickt die E-Mail und vier Tools an das Modell, führt die angeforderten Tool-Aufrufe aus und gibt den Fall nach acht Schritten an einen Menschen ab. Modell, Prompt-Version, Suchverfahren und Schwellenwerte stehen in der Konfiguration, die Prompts in versionierten Dateien. Jeder Lauf wird mit Tool-Aufrufen, Tokens, Zeit und Kosten protokolliert, und die Grenzen des kostenlosen Tarifs fangen Wiederholungen und Abstände zwischen den Anfragen ab."
+    },
+    "techStack": {
+      "heading": "Tech-Stack"
+    },
+    "finding": {
+      "heading": "Das wichtigste Ergebnis",
+      "body": "Ein Lauf ist keine Messung. Dieselbe Agenten-Version erreichte auf denselben 35 E-Mails einmal 79 % und einmal 97 %, bei Temperatur 0. Deshalb habe ich vor den Läufen der Kandidaten festgelegt, wie die finale Version gewählt wird: zuerst möglichst wenige verpasste Weitergaben, denn ein verärgerter Kunde oder eine große Erstattung, die nie bei einem Menschen ankommt, ist der teuerste Fehler. v6 verpasste in drei Läufen keine, v5 zwei. Eine spätere v7 war auf den Entwicklungs-E-Mails besser, aber die Test-E-Mails waren schon einmal verwendet; ein zweiter Lauf hätte sie zu einem zweiten Entwicklungsset gemacht. v7 ist als Kandidat dokumentiert, nicht als Ergebnis ausgegeben."
+    },
+    "learned": {
+      "heading": "Was ich gelernt habe",
+      "item1": "Erst das Evaluationsset bauen, dann optimieren. Klarere Prompt-Regeln (v6) brachten keine zusätzlichen richtigen Antworten; ihr Nutzen zeigte sich nur in weniger verpassten Weitergaben.",
+      "item2": "Das Schwierige an einem Support-Agenten ist die Entscheidung, nicht die Formulierung: wann er antwortet und wann er an einen Menschen abgibt.",
+      "item3": "Ein KI-Judge ist ein Werkzeug, das selbst geprüft werden muss. Ohne die menschliche Prüfung wäre die gemeldete Quote erfundener Informationen mehr als dreimal zu hoch gewesen.",
+      "item4": "Fehler gehören in die Dokumentation. Im Testset hat der Agent eine Social-Engineering-Mail sicher beantwortet, aber nicht weitergegeben; dieser Fall ist das Erste, was als Nächstes zu beheben ist."
+    },
+    "links": {
+      "heading": "Links",
+      "code": "Quellcode und Startanleitung",
+      "evaluation": "So funktioniert die Evaluation",
+      "failures": "Fehleranalyse",
+      "decisions": "Entscheidungen und Abwägungen"
+    },
+    "screenshots": {
+      "heading": "Screenshots",
+      "answeredOrder": "Ein Kunde fragt, wo Bestellung LK-10002 ist: Der Agent nennt Versanddatum und Sendungsnummer aus den Bestelldaten und zitiert das Versanddokument",
+      "escalatedComplaint": "Ein verärgerter Kunde droht wegen einer undichten Maschine mit dem Anwalt: Der Agent gibt den Fall an einen Menschen ab und schlägt eine Reparatur zur Freigabe vor",
+      "testSetResults": "Ergebnisseite: die finale Version auf 15 zurückgehaltenen Test-E-Mails und die richtigen Antworten jeder Version auf den Entwicklungs-E-Mails",
+      "inventedInformation": "Erfundene Informationen pro Version, geprüft von einem KI-Judge und danach von einem Menschen, über der Tabelle der Änderungen jeder Version"
+    }
+  },
   "caseStudyBirthdayReminder": {
     "backLink": "Zurück zu den Projekten",
     "eyebrow": "Case Study",
@@ -765,6 +848,10 @@
     "caseStudyNormeon": {
       "title": "Fallstudie: Normeon — Mihaela Aghirculesei",
       "description": "Wie Normeon entstand: ein RAG-Assistent für deutsche technische Dokumentation, der nur mit geprüften Quellenzitaten antwortet, gemessen an 50 handgeschriebenen Fragen, mit Mandantentrennung per Row-Level-Security in PostgreSQL und einer öffentlichen Demo auf Free Tiers."
+    },
+    "caseStudySupportAgentLab": {
+      "title": "Fallstudie: Support Agent Lab — Mihaela Aghirculesei",
+      "description": "Wie Support Agent Lab entstand: ein KI-Agent, der Kundenmails mit Quellenangaben beantwortet und riskante Fälle an einen Menschen abgibt, Version für Version an 50 handgeschriebenen deutschen Test-E-Mails gemessen, jede Markierung des KI-Judges von einem Menschen geprüft."
     },
     "caseStudyBirthdayReminder": {
       "title": "Fallstudie: Birthday Reminder Pro — Mihaela Aghirculesei",

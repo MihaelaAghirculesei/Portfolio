@@ -37,7 +37,8 @@
     "previewImgSrcset": "assets/img/projects/support-agent-lab-400w.webp 400w, assets/img/projects/support-agent-lab-800w.webp 800w, assets/img/projects/support-agent-lab-1200w.webp 1200w",
     "githubUrl": "https://github.com/MihaelaAghirculesei/support-agent-lab",
     "localOnly": true,
-    "isPersonal": true
+    "isPersonal": true,
+    "caseStudyRoute": "case-study/support-agent-lab"
   },
   {
     "id": "alinaMoments",

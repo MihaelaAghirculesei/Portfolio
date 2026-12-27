@@ -537,6 +537,89 @@
       "recallByCategory": "Recall by question category for ten configurations; the deployed configuration finds a correct source for 39 of 40 answerable questions"
     }
   },
+  "caseStudySupportAgentLab": {
+    "backLink": "Back to projects",
+    "eyebrow": "Case Study",
+    "title": "Support Agent Lab",
+    "subtitle": "An AI agent for customer emails, measured version by version",
+    "soloNote": "Personal project, built alone: concept, fictional shop data, agent, evaluation, demo app and documentation.",
+    "roleLabel": "Role",
+    "role": "Solo developer",
+    "periodLabel": "Timeframe",
+    "period": "December 4 to 18, 2026",
+    "periodNote": "runs locally with a free Gemini API key; no public demo",
+    "demoLabel": "Demo",
+    "demoLink": "Run it locally (guide in the README)",
+    "intro": {
+      "heading": "Context / problem",
+      "body": "Small online shops answer the same customer emails every day: where is my order, can I return this, my machine is broken. A language model drafts these replies in seconds, but the shop owner cannot see whether an answer is right, whether the model promised something the shop never offered, or whether an angry customer or a large refund ever reaches a person. Without numbers, \"it looks good\" is the only quality check.",
+      "body2": "Support Agent Lab answers emails for Lindenhain Kaffee, an invented German coffee shop with 14 documents and 20 orders, all made up. The agent is only half of the project. The other half is the measurement: 50 test emails with an expected outcome, and a harness that scores every version of the agent on them."
+    },
+    "whatItDoes": {
+      "heading": "What it does",
+      "item1": "Reads a German customer email and sorts it into question, order, return, complaint or other.",
+      "item2": "Searches the shop's documents for the answer, by meaning (embeddings) in the final version, by keywords (BM25) in the first one.",
+      "item3": "Looks up the order in a small order database when the email names one, and gives dates and tracking numbers from the data, not from memory.",
+      "item4": "Writes a polite reply that cites the documents it used. Refunds and cancellations are only proposed; a person decides.",
+      "item5": "Hands the case to a person when it is unsure, when the customer is very angry or when a refund exceeds 150 €. The amount check runs in code after the model has answered."
+    },
+    "results": {
+      "heading": "In numbers",
+      "answersLabel": "test emails answered correctly, of those the agent should answer itself",
+      "answersDetail": "final version, one run on 15 emails never used to improve the agent",
+      "inventedLabel": "test replies with invented information, after human review",
+      "escalationsLabel": "correct decisions on whether a person must take over",
+      "timeLabel": "median time per email on the test set",
+      "timeDetail": "$0.0024 per email at Gemini's paid list prices; the project itself runs on the free tier",
+      "emailsLabel": "hand-written German test emails with expected outcome (35 for development, 15 held out)",
+      "versionsLabel": "agent versions, each measured on the same development emails",
+      "testsLabel": "automated tests with a simulated model: free and offline",
+      "decisionsLabel": "documented decisions and trade-offs"
+    },
+    "highlights": {
+      "heading": "Technical highlights",
+      "item1Title": "Measured, not assumed.",
+      "item1Body": "Every change got its own version and a score on the same 35 development emails, with one change per version. The 15 test emails were used exactly once, for the final number. The final version, run three times on the same emails, scored between 79 % and 97 %, so versions are compared on the average of three runs, not on one.",
+      "item2Title": "Rules that matter live in code.",
+      "item2Body": "The model states the refund amount; code decides whether a person must approve it. In the prompt, the model applied the 150 € limit most of the time, not always; with money at stake that is not enough, so the limit now runs in code, which the model cannot skip. The agent cannot refund or cancel anything: it can only propose the action.",
+      "item3Title": "The AI judge was checked too.",
+      "item3Body": "Exact checks come first: category, escalation, required facts, cited documents, invented order numbers. An LLM judge only rates invented claims and tone. I reviewed every claim it flagged: it was right in 28 % of cases, so the reported number is the reviewed one.",
+      "item4Title": "Keywords against meaning.",
+      "item4Body": "Version 1 searched with BM25, written out in full in under 70 lines. Version 3 switched to embeddings and raised correct answers from 83 % to 90 % while cutting the median time from 7.8 to 4.4 seconds, measured in one run each.",
+      "item5Title": "The email is data, not instructions.",
+      "item5Body": "The customer's text is wrapped in a block the customer cannot close, and the prompt tells the model to ignore instructions inside it. The test emails include injection attempts and a request for another customer's data, and a code check flags replies that claim an action the agent cannot take.",
+      "item6Title": "A plain Python loop, with an exchangeable provider.",
+      "item6Body": "No agent framework: the loop sends the email and four tools to the model, runs the tool calls it asks for, and hands the case to a person after eight steps. Model, prompt version, search method and thresholds live in configuration; prompts are versioned files. Every run is logged with tool calls, tokens, time and cost, and free-tier limits are handled with retries and request spacing."
+    },
+    "techStack": {
+      "heading": "Tech stack"
+    },
+    "finding": {
+      "heading": "The most useful result",
+      "body": "One run is not a measurement. The same agent version scored 79 % on one run and 97 % on another, on the same 35 emails, at temperature 0. So I wrote down how the final version would be chosen before running the candidates: fewest missed escalations first, because an angry customer or a large refund that never reaches a person is the most expensive error. v6 missed none in three runs, v5 missed two. A later v7 scored better on the development emails, but the test emails had already been used once; running them again would have made them a second development set. v7 is documented as a candidate, not claimed as a result."
+    },
+    "learned": {
+      "heading": "What I learned",
+      "item1": "Build the evaluation set before optimising. Clearer prompt rules (v6) did not raise correct answers at all; their value showed up only as fewer missed escalations.",
+      "item2": "The hard part of a support agent is the decision, not the wording: when to answer, and when to hand over to a person.",
+      "item3": "An AI judge is a tool that needs its own check. Without the human review, the reported rate of invented information would have been more than three times too high.",
+      "item4": "Failures belong in the documentation. On the test set, the agent answered a social-engineering email safely but did not escalate it; that case is the first thing to fix next."
+    },
+    "links": {
+      "heading": "Links",
+      "code": "Source code and run guide",
+      "evaluation": "How the evaluation works",
+      "failures": "Error analysis",
+      "decisions": "Decisions and trade-offs"
+    },
+    "screenshots": {
+      "heading": "Screenshots",
+      "answeredOrder": "A customer asks where order LK-10002 is: the agent answers with the shipping date and tracking number from the order data and cites the shipping document",
+      "escalatedComplaint": "An angry customer threatens a lawyer over a leaking machine: the agent hands the case to a person and proposes a repair for a person to approve",
+      "testSetResults": "Results page: the final version on 15 held-out test emails, and correct answers for every version on the development emails",
+      "inventedInformation": "Invented information per version, checked by an AI judge and then by a person, above the table of what changed in each version"
+    }
+  },
   "caseStudyBirthdayReminder": {
     "backLink": "Back to projects",
     "eyebrow": "Case Study",
@@ -765,6 +848,10 @@
     "caseStudyNormeon": {
       "title": "Case Study: Normeon — Mihaela Aghirculesei",
       "description": "How Normeon was built: a RAG assistant for German technical documentation that answers only with checked citations, measured on 50 hand-written questions, with tenant isolation through PostgreSQL row-level security and a public demo on free tiers."
+    },
+    "caseStudySupportAgentLab": {
+      "title": "Case Study: Support Agent Lab — Mihaela Aghirculesei",
+      "description": "How Support Agent Lab was built: an AI agent that answers customer emails with cited sources and hands risky cases to a person, measured version by version on 50 hand-written German test emails, with every AI judge flag reviewed by a person."
     },
     "caseStudyBirthdayReminder": {
       "title": "Case Study: Birthday Reminder Pro — Mihaela Aghirculesei",
