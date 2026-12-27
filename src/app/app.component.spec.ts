@@ -148,6 +148,18 @@ describe('AppComponent', () => {
     }));
   });
 
+  it('should update SEO when navigating to the Support Agent Lab case study', () => {
+    component.ngOnInit();
+    mockSeoService.update.mockClear();
+    routerEventsSubject.next(
+      new NavigationEnd(1, '/case-study/support-agent-lab', '/case-study/support-agent-lab')
+    );
+    expect(mockSeoService.update).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Case Study: Support Agent Lab — Mihaela Aghirculesei',
+      ogUrl: `${environment.siteUrl}/case-study/support-agent-lab/`,
+    }));
+  });
+
   it('should update SEO when navigating to the Birthday Reminder Pro case study', () => {
     component.ngOnInit();
     mockSeoService.update.mockClear();

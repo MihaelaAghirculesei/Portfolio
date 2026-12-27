@@ -6,13 +6,15 @@ import { ScrollService } from '../../shared/services/scroll.service';
 const EXPECTED_SKILL_NAMES = [
   'HTML', 'CSS', 'JavaScript', 'TypeScript', 'SASS', 'Tailwind CSS',
   'Angular', 'NgRx', 'RxJS', 'Material Design',
-  'Next.js',
+  'React', 'Next.js',
+  'Vue.js', 'Nuxt', 'Pinia',
   'GSAP', 'Framer Motion',
-  'Firebase', 'Rest-API',
+  'Firebase', 'Rest-API', 'Stripe',
   'PWA', 'SSR', 'Capacitor',
-  'Python', 'FastAPI', 'SQLAlchemy', 'Pydantic 2', 'SQLite', 'PostgreSQL', 'Pytest',
-  'Vite', 'Vitest', 'Playwright', 'Cypress', 'Workbox', 'Sentry', 'IndexedDB', 'Zod',
-  'Git', 'Figma', 'Scrum',
+  'Python', 'FastAPI', 'Flask', 'Node.js', 'SQLAlchemy', 'Pydantic 2', 'SQLite', 'PostgreSQL', 'Redis', 'Pytest',
+  'Gemini API', 'Streamlit',
+  'Vite', 'Vitest', 'Playwright', 'Cypress', 'Workbox', 'Sentry', 'IndexedDB', 'Zod', 'WCAG',
+  'Git', 'GitHub Actions', 'Docker', 'Figma', 'Scrum',
   'Growth Mindset',
 ];
 
@@ -82,14 +84,19 @@ describe('SkillsComponent', () => {
       expect(component.futureSkills.length).toBe(1);
     });
 
-    it('should include React', () => {
+    it('should include MCP', () => {
       const skillNames = component.futureSkills.map(item => item.name);
-      expect(skillNames).toContain('React');
+      expect(skillNames).toContain('MCP');
     });
 
-    it('should have correct React icon path', () => {
-      const react = component.futureSkills.find(s => s.name === 'React');
-      expect(react?.url).toBe('assets/img/skills/react.svg');
+    it('should have correct MCP icon path', () => {
+      const mcp = component.futureSkills.find(s => s.name === 'MCP');
+      expect(mcp?.url).toBe('assets/img/skills/mcp.svg');
+    });
+
+    it('should not list a future skill that is already a main skill', () => {
+      const main = new Set(component.skillItems.map(s => s.name));
+      component.futureSkills.forEach(s => expect(main.has(s.name)).toBe(false));
     });
   });
 

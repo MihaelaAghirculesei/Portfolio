@@ -29,13 +29,19 @@ export class SkillsComponent {
     { url: 'assets/img/skills/rxjs.svg', name: 'RxJS' },
     { url: 'assets/img/skills/materialDesign.svg', name: 'Material Design' },
     // React ecosystem
+    { url: 'assets/img/skills/react.svg', name: 'React' },
     { url: 'assets/img/skills/nextjs.svg', name: 'Next.js' },
+    // Vue ecosystem
+    { url: 'assets/img/skills/vue.svg', name: 'Vue.js' },
+    { url: 'assets/img/skills/nuxt.svg', name: 'Nuxt' },
+    { url: 'assets/img/skills/pinia.svg', name: 'Pinia' },
     // Animation
     { url: 'assets/img/skills/gsap.svg', name: 'GSAP' },
     { url: 'assets/img/skills/framermotion.svg', name: 'Framer Motion' },
     // Servizi & API
     { url: 'assets/img/skills/firebase.svg', name: 'Firebase' },
     { url: 'assets/img/skills/rest-api.svg', name: 'Rest-API' },
+    { url: 'assets/img/skills/stripe.svg', name: 'Stripe' },
     // Modern web
     { url: 'assets/img/skills/pwa.svg', name: 'PWA' },
     { url: 'assets/img/skills/ssr.svg', name: 'SSR' },
@@ -43,11 +49,17 @@ export class SkillsComponent {
     // Backend
     { url: 'assets/img/skills/python.svg', name: 'Python' },
     { url: 'assets/img/skills/fastapi.svg', name: 'FastAPI' },
+    { url: 'assets/img/skills/flask.svg', name: 'Flask' },
+    { url: 'assets/img/skills/nodejs.svg', name: 'Node.js' },
     { url: 'assets/img/skills/sqlalchemy.svg', name: 'SQLAlchemy' },
     { url: 'assets/img/skills/pydantic.svg', name: 'Pydantic 2' },
     { url: 'assets/img/skills/sqlite.svg', name: 'SQLite' },
     { url: 'assets/img/skills/postgresql.svg', name: 'PostgreSQL' },
+    { url: 'assets/img/skills/redis.svg', name: 'Redis' },
     { url: 'assets/img/skills/pytest.svg', name: 'Pytest' },
+    // AI engineering
+    { url: 'assets/img/skills/gemini.svg', name: 'Gemini API' },
+    { url: 'assets/img/skills/streamlit.svg', name: 'Streamlit' },
     // Strumenti & processo
     { url: 'assets/img/skills/vite.svg', name: 'Vite' },
     { url: 'assets/img/skills/vitest.svg', name: 'Vitest' },
@@ -57,7 +69,10 @@ export class SkillsComponent {
     { url: 'assets/img/skills/sentry.svg', name: 'Sentry' },
     { url: 'assets/img/skills/indexeddb.svg', name: 'IndexedDB' },
     { url: 'assets/img/skills/zod.svg', name: 'Zod' },
+    { url: 'assets/img/skills/accessibility.svg', name: 'WCAG' },
     { url: 'assets/img/skills/git.svg', name: 'Git' },
+    { url: 'assets/img/skills/github-actions.svg', name: 'GitHub Actions' },
+    { url: 'assets/img/skills/docker.svg', name: 'Docker' },
     { url: 'assets/img/skills/figma.svg', name: 'Figma' },
     { url: 'assets/img/skills/scrum.svg', name: 'Scrum' },
     // Soft skill
@@ -65,7 +80,7 @@ export class SkillsComponent {
   ];
 
   readonly futureSkills: readonly SkillItem[] = [
-    { url: 'assets/img/skills/react.svg', name: 'React' },
+    { url: 'assets/img/skills/mcp.svg', name: 'MCP' },
   ];
 
   private readonly scrollService = inject(ScrollService);
