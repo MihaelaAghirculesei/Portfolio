@@ -201,7 +201,7 @@
       "shortDescription": "OWASP-Top-10-Lab: verwundbar vs. behoben"
     },
     "bfsgScanner": {
-      "description": "Eine Open-Source-CLI, auf npm mit SLSA-Provenance veröffentlicht, die eine ganze Website auf WCAG-2.1-AA-Verstöße prüft und jeden Befund auf die EN 301 549 / BFSG-Klausel abbildet, die er verletzt — als zitierfähigen Konformitätsbericht in JSON, HTML oder PDF. Sobald die Verstöße eine konfigurierbare Schwere-Schwelle überschreiten, endet sie mit einem Exit-Code ≠ 0, sodass eine CI-Pipeline den Merge an der Barrierefreiheit blockieren kann. Die Seitenermittlung läuft über sitemap.xml und danach über einen Breadth-First-Crawl, der robots.txt respektiert; jede Seite wird in einem echten Chromium über Playwright und axe-core analysiert, mit Concurrency-Pool, Rate-Limit pro Host, identifizierbarem User-Agent und optionaler Settle-Verzögerung, damit clientseitig gerenderte Seiten erst im hydratisierten Zustand geprüft werden. Die report.json-Ausgabe ist durch ein versioniertes JSON Schema beschrieben und mit Anti-Drift-Tests via ajv abgesichert. Gebaut mit TypeScript auf Node.js, mit 167 Vitest-Tests, CI auf Linux, Windows und macOS, entwickelt als Folge kleiner, einzeln reviewter Pull Requests; die dreizehn Entscheidungen, die die Architektur geprägt haben, tragen je ein Architecture Decision Record. Der Release-Workflow veröffentlicht auf npm über OIDC Trusted Publishing, ohne langlebiges Token.",
+      "description": "Eine Open-Source-CLI, auf npm mit SLSA-Provenance veröffentlicht, die eine ganze Website auf WCAG-2.1-AA-Verstöße prüft und jeden Befund auf die EN 301 549 / BFSG-Klausel abbildet, die er verletzt — als zitierfähigen Konformitätsbericht in JSON, HTML oder PDF. Sobald die Verstöße eine konfigurierbare Schwere-Schwelle überschreiten, endet sie mit einem Exit-Code ≠ 0, sodass eine CI-Pipeline den Merge an der Barrierefreiheit blockieren kann. Die Seitenermittlung läuft über sitemap.xml und danach über einen Breadth-First-Crawl, der robots.txt respektiert; jede Seite wird in einem echten Chromium über Playwright und axe-core analysiert, mit Concurrency-Pool, Rate-Limit pro Host, identifizierbarem User-Agent und optionaler Settle-Verzögerung, damit clientseitig gerenderte Seiten erst im hydratisierten Zustand geprüft werden. Die report.json-Ausgabe ist durch ein versioniertes JSON Schema beschrieben und mit Anti-Drift-Tests via ajv abgesichert. Gebaut mit TypeScript auf Node.js, mit 181 Vitest-Tests, CI auf Linux, Windows und macOS, entwickelt als Folge kleiner, einzeln reviewter Pull Requests; die vierzehn Entscheidungen, die die Architektur geprägt haben, tragen je ein Architecture Decision Record. Der Release-Workflow veröffentlicht auf npm über OIDC Trusted Publishing, ohne langlebiges Token.",
       "shortDescription": "Accessibility-Scanner für WCAG / EN 301 549 / BFSG"
     },
     "dineos": {
@@ -335,8 +335,8 @@
       "item1Title": "Auf npm veröffentlicht mit SLSA-Provenance.",
       "item1Body": "Der Release-Workflow veröffentlicht über OIDC Trusted Publishing — nirgends darin ein langlebiges Token, dazu npm-2FA auf dem Account.",
       "item2Title": "Kleine Pull Requests, einzeln reviewt.",
-      "item2Body": "Jeder erledigt genau eine Sache; die dreizehn Entscheidungen, die die Architektur geprägt haben, haben zusätzlich ein Architecture Decision Record.",
-      "item3Title": "167 Tests, CI auf drei Betriebssystemen.",
+      "item2Body": "Jeder erledigt genau eine Sache; die vierzehn Entscheidungen, die die Architektur geprägt haben, haben zusätzlich ein Architecture Decision Record.",
+      "item3Title": "181 Tests, CI auf drei Betriebssystemen.",
       "item3Body": "Die Vitest-Suite läuft bei jedem Push auf Linux, Windows und macOS.",
       "item4Title": "Die Ausgabe ist ein stabiler Vertrag, kein Ad-hoc-Format.",
       "item4Body": "Ein versioniertes JSON Schema beschreibt report.json, abgesichert durch Anti-Drift-Tests mit ajv, damit sich die Struktur nicht unbemerkt ändert.",
@@ -839,7 +839,7 @@
     },
     "caseStudyBfsgScanner": {
       "title": "Fallstudie: bfsg-scanner — Mihaela Aghirculesei",
-      "description": "Wie bfsg-scanner entstand: ein Open-Source-CLI auf npm, das ganze Websites auf WCAG-2.1-AA-Probleme prüft und jeden Fund der verletzten Klausel aus EN 301 549 / BFSG zuordnet, mit SLSA-Provenance, 167 Tests und CI auf mehreren Betriebssystemen."
+      "description": "Wie bfsg-scanner entstand: ein Open-Source-CLI auf npm, das ganze Websites auf WCAG-2.1-AA-Probleme prüft und jeden Fund der verletzten Klausel aus EN 301 549 / BFSG zuordnet, mit SLSA-Provenance, 181 Tests und CI auf mehreren Betriebssystemen."
     },
     "caseStudyDineos": {
       "title": "Fallstudie: DineOS — Mihaela Aghirculesei",
