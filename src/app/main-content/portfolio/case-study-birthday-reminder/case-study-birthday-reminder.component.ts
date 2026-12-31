@@ -60,7 +60,7 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
       labelKey: 'caseStudyBirthdayReminder.results.coverageLabel',
       detailKey: 'caseStudyBirthdayReminder.results.coverageDetail',
     },
-    { value: '470 KB', labelKey: 'caseStudyBirthdayReminder.results.bundleLabel' },
+    { value: '1119 KB', labelKey: 'caseStudyBirthdayReminder.results.bundleLabel' },
     { value: '130+', labelKey: 'caseStudyBirthdayReminder.results.pullRequestsLabel' },
     { value: '44', labelKey: 'caseStudyBirthdayReminder.results.releasesLabel' },
   ];

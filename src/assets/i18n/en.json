@@ -654,7 +654,7 @@
       "rulesTestsLabel": "tests for the Firestore and Storage security rules, run against the emulator",
       "coverageLabel": "statement coverage",
       "coverageDetail": "CI fails below 91 % statements or 89 % branches",
-      "bundleLabel": "main bundle; CI fails above 500 KB",
+      "bundleLabel": "initial JavaScript, about 250 KB compressed; CI fails above 1250 KB",
       "pullRequestsLabel": "merged pull requests, each checked by CI",
       "releasesLabel": "releases since version 1.0, versioned automatically"
     },
