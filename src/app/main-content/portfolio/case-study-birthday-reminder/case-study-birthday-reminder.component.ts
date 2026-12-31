@@ -47,22 +47,22 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
   protected readonly screenshotsBasePath = 'assets/img/case-studies/birthday-reminder/';
 
   protected readonly stats: CaseStudyStat[] = [
-    { value: '1200+', labelKey: 'caseStudyBirthdayReminder.results.commitsLabel' },
+    { value: '1300+', labelKey: 'caseStudyBirthdayReminder.results.commitsLabel' },
     {
       value: '2200+',
       labelKey: 'caseStudyBirthdayReminder.results.unitTestsLabel',
       detailKey: 'caseStudyBirthdayReminder.results.unitTestsDetail',
     },
-    { value: '120+', labelKey: 'caseStudyBirthdayReminder.results.e2eTestsLabel' },
-    { value: '72', labelKey: 'caseStudyBirthdayReminder.results.rulesTestsLabel' },
+    { value: '100+', labelKey: 'caseStudyBirthdayReminder.results.e2eTestsLabel' },
+    { value: '85', labelKey: 'caseStudyBirthdayReminder.results.rulesTestsLabel' },
     {
       value: '> 91 %',
       labelKey: 'caseStudyBirthdayReminder.results.coverageLabel',
       detailKey: 'caseStudyBirthdayReminder.results.coverageDetail',
     },
-    { value: '470 KB', labelKey: 'caseStudyBirthdayReminder.results.bundleLabel' },
-    { value: '130+', labelKey: 'caseStudyBirthdayReminder.results.pullRequestsLabel' },
-    { value: '44', labelKey: 'caseStudyBirthdayReminder.results.releasesLabel' },
+    { value: '1119 KB', labelKey: 'caseStudyBirthdayReminder.results.bundleLabel' },
+    { value: '160+', labelKey: 'caseStudyBirthdayReminder.results.pullRequestsLabel' },
+    { value: '52', labelKey: 'caseStudyBirthdayReminder.results.releasesLabel' },
   ];
 
   protected readonly whatItDoesKeys: string[] = [1, 2, 3, 4, 5].map(
@@ -79,7 +79,7 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
   );
 
   protected readonly techStack: string[] = [
-    'Angular 22', 'TypeScript', 'NgRx', 'RxJS', 'Angular Material', 'Angular SSR', 'Capacitor 8',
+    'Angular 22', 'TypeScript', 'NgRx', 'RxJS', 'Angular Material', 'Angular SSR', 'Capacitor 9',
     'IndexedDB', 'Firebase Auth', 'Firestore', 'App Check', 'Google Calendar API', 'Sentry',
     'Vitest', 'Cypress', 'axe-core', 'Lighthouse CI', 'GitHub Actions', 'semantic-release',
     'Cloudflare Pages',
