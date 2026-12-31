@@ -47,7 +47,7 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
   protected readonly screenshotsBasePath = 'assets/img/case-studies/birthday-reminder/';
 
   protected readonly stats: CaseStudyStat[] = [
-    { value: '1200+', labelKey: 'caseStudyBirthdayReminder.results.commitsLabel' },
+    { value: '1300+', labelKey: 'caseStudyBirthdayReminder.results.commitsLabel' },
     {
       value: '2200+',
       labelKey: 'caseStudyBirthdayReminder.results.unitTestsLabel',
@@ -61,8 +61,8 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
       detailKey: 'caseStudyBirthdayReminder.results.coverageDetail',
     },
     { value: '1119 KB', labelKey: 'caseStudyBirthdayReminder.results.bundleLabel' },
-    { value: '130+', labelKey: 'caseStudyBirthdayReminder.results.pullRequestsLabel' },
-    { value: '44', labelKey: 'caseStudyBirthdayReminder.results.releasesLabel' },
+    { value: '160+', labelKey: 'caseStudyBirthdayReminder.results.pullRequestsLabel' },
+    { value: '52', labelKey: 'caseStudyBirthdayReminder.results.releasesLabel' },
   ];
 
   protected readonly whatItDoesKeys: string[] = [1, 2, 3, 4, 5].map(
