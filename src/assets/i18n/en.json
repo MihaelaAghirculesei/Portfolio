@@ -665,7 +665,7 @@
       "item2Title": "Firebase only for people who sign in.",
       "item2Body": "The Firebase SDK is never imported statically. A small cookie set at sign-in (Secure, SameSite=Strict, no secret in it) tells the app at startup whether to load it, so visitors without an account never download it. A Cypress test checks this.",
       "item3Title": "Security rules tested like code.",
-      "item3Body": "50 tests for the Firestore rules and 22 for the Storage rules run against the Firebase emulator in CI. App Check with reCAPTCHA Enterprise protects the backend. A CI script checks the Content Security Policy and fails when an image host is allowed in img-src but missing from connect-src: that gap once made the service worker answer 504 for blocked photos.",
+      "item3Body": "63 tests for the Firestore rules and 22 for the Storage rules run against the Firebase emulator in CI. App Check with reCAPTCHA Enterprise protects the backend. A CI script checks the Content Security Policy and fails when an image host is allowed in img-src but missing from connect-src: that gap once made the service worker answer 504 for blocked photos.",
       "item4Title": "A pipeline that stops regressions.",
       "item4Body": "Every pull request runs lint, type checks, unit tests with coverage gates, Cypress end-to-end tests, a visual regression report on 18 screens, Lighthouse CI (accessibility and SEO at least 0.9) and a bundle budget. npm run ci:local runs the same chain locally.",
       "item5Title": "Releases and maintenance on autopilot.",

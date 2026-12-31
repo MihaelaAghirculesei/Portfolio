@@ -53,8 +53,8 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
       labelKey: 'caseStudyBirthdayReminder.results.unitTestsLabel',
       detailKey: 'caseStudyBirthdayReminder.results.unitTestsDetail',
     },
-    { value: '120+', labelKey: 'caseStudyBirthdayReminder.results.e2eTestsLabel' },
-    { value: '72', labelKey: 'caseStudyBirthdayReminder.results.rulesTestsLabel' },
+    { value: '100+', labelKey: 'caseStudyBirthdayReminder.results.e2eTestsLabel' },
+    { value: '85', labelKey: 'caseStudyBirthdayReminder.results.rulesTestsLabel' },
     {
       value: '> 91 %',
       labelKey: 'caseStudyBirthdayReminder.results.coverageLabel',
