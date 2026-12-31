@@ -79,7 +79,7 @@ export class CaseStudyBirthdayReminderComponent implements OnInit {
   );
 
   protected readonly techStack: string[] = [
-    'Angular 22', 'TypeScript', 'NgRx', 'RxJS', 'Angular Material', 'Angular SSR', 'Capacitor 8',
+    'Angular 22', 'TypeScript', 'NgRx', 'RxJS', 'Angular Material', 'Angular SSR', 'Capacitor 9',
     'IndexedDB', 'Firebase Auth', 'Firestore', 'App Check', 'Google Calendar API', 'Sentry',
     'Vitest', 'Cypress', 'axe-core', 'Lighthouse CI', 'GitHub Actions', 'semantic-release',
     'Cloudflare Pages',
